@@ -1,7 +1,7 @@
 variable "resource_group_name" {
   description = "Name of the existing Azure Resource Group"
   type        = string
-  default     = "rg-demo-github-terraform"
+  default     = "rg-github-terraform-demo"
 }
 
 variable "storage_account_name" {
