@@ -1,3 +1,4 @@
+# 
 name: Terraform Azure
 
 on:
@@ -32,8 +33,7 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Verify Azure Login
-        run: |
-          az account show
+        run: az account show
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
@@ -48,12 +48,7 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run: |
-          terraform plan \
-            -var="storage_account_name=stgithdemo${{ github.run_id }}"
+        run: terraform plan
 
       - name: Terraform Apply
-        run: |
-          terraform apply \
-            -auto-approve \
-            -var="storage_account_name=stgithdemo${{ github.run_id }}"
+        run: terraform apply -auto-approve
